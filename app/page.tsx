@@ -92,7 +92,13 @@ export default function Home() {
     setMessage("");
 
     const result = isSignUp
-      ? await supabase.auth.signUp({ email: email.trim(), password })
+      ? await supabase.auth.signUp({
+          email: email.trim(),
+          password,
+          options: {
+            emailRedirectTo: "https://stromx-ai.onrender.com/auth/callback"
+          }
+        })
       : await supabase.auth.signInWithPassword({ email: email.trim(), password });
 
     setBusy(false);
