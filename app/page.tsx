@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type FormEvent } from "react";
 import type { User } from "@supabase/supabase-js";
 import { ArrowUp, Blocks, Code2, FolderKanban, Globe2, Layers3, LogOut, Plus, Sparkles } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
@@ -84,7 +84,7 @@ export default function Home() {
     };
   }, [supabase, user]);
 
-  async function handleAuth(event: React.FormEvent<HTMLFormElement>) {
+  async function handleAuth(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!supabase) return;
     setBusy(true);
